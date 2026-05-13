@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 181 20% 98%;
+    --foreground: 181 70% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 181 70% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 181 70% 10%;
+    --primary: 181 70% 36%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 181 30% 90%;
+    --secondary-foreground: 181 70% 20%;
+    --muted: 181 10% 94%;
+    --muted-foreground: 181 20% 40%;
+    --accent: 181 30% 90%;
+    --accent-foreground: 181 70% 20%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 181 20% 90%;
+    --input: 181 20% 90%;
+    --ring: 181 70% 36%;
+    --radius: 1rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased min-h-screen overflow-x-hidden;
+    background: radial-gradient(circle at top left, hsl(var(--secondary) / 0.4), transparent),
+                radial-gradient(circle at bottom right, hsl(var(--accent) / 0.5), transparent),
+                hsl(var(--background));
+  }
+}
+
+/* TipTap Editor Spacing Fix */
+.ProseMirror p {
+  margin: 0 !important;
+}
+/* Override prose list spacing */
+.ProseMirror ul, 
+.ProseMirror ol {
+  @apply my-2; /* Reduce margin between list and content */
+}
+.ProseMirror li {
+  @apply my-0 py-0; /* Remove vertical padding/margin from list items */
+}
+.ProseMirror li p {
+  @apply m-0; /* Remove margins from paragraphs inside list items */
+}
+
+/* Tiptap placeholder styling */
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: hsl(var(--muted-foreground)); /* Or any color you prefer */
+  pointer-events: none;
+  height: 0;
+}
+
+.ProseMirror {
+  outline: none;
+}
+
+/* Remove number input arrows */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type=number] {
+  -moz-appearance: textfield;
+}
